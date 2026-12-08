@@ -17,10 +17,17 @@ FetchContent_MakeAvailable(SFML)    # Makes sure SFML and its dependencies are a
 
 #---- File management & .exe creation ----#
 
-set(SOURCE_FILES src/main.cpp src/Game.cpp src/Game.h)  # Sets variable SOURCE_FILES to hold names & locations of files that need to be compiled into the application
+set(SOURCE_FILES
+    src/main.cpp
+    src/Game.cpp src/Game.h
+    src/Paddle.cpp src/Paddle.h
+    src/Ball.cpp src/Ball.h
+    src/Score.cpp src/Score.h
+)  # Sets variable SOURCE_FILES to hold names & locations of files that need to be compiled into the application
 add_executable(PongSFML ${SOURCE_FILES})  # Names the application and tells compiler which source files to use
 
 target_link_libraries(PongSFML PRIVATE sfml-graphics sfml-window sfml-system sfml-network sfml-audio) # Links the SFML libraries we need to our application
 target_compile_features(PongSFML PRIVATE cxx_std_20)  # Defines which standard of C++ the compiler should use
 
-file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/Data/ DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/Data/)  # Copies data from source directory to build directory (so the executable can access it)
+# Copy game assets beside the executable so relative paths work when debugging.
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/Data/ DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/Data/)
